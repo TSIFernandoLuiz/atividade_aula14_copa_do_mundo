@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+    <title>Comprar Ingressos | Copa 2026</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo">Copa <span>2026</span></a>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="../pages/comprar.html">Comprar Ingressos</a></li>
+                <li><a href="../pages/contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <h2 id="titulo-form">Garantir Ingressos</h2>
+            
+            <form id="form-compra" action="#" method="POST">
+                
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="partida">Selecione a Partida</label>
+                    <select id="partida" name="partida" required>
+                        <option value="" disabled selected>Escolha um jogo...</option>
+                        <option value="abertura">Jogo de Abertura (Estádio Azteca)</option>
+                        <option value="semi1">Semifinal 1 (Dallas)</option>
+                        <option value="semi2">Semifinal 2 (Atlanta)</option>
+                        <option value="final">Grande Final (Nova York/Nova Jersey)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidade">Quantidade de Ingressos</label>
+                    <input type="number" id="quantidade" name="quantidade" min="1" max="4" value="1" required>
+                </div>
+
+                <button type="submit" class="btn">Confirmar Compra</button>
+            </form>
+
+            <div id="mensagem-sucesso" class="mensagem-sucesso oculto">
+                <h3>Ingresso garantido com sucesso!</h3>
+                <p>Você receberá um e-mail com a confirmação e os detalhes da compra.</p>
+                <p>Prepare sua camisa. Aproveite o jogo!</p>
+                <br>
+                <a href="../index.html" class="btn">Voltar ao Início</a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ingressos Copa do Mundo. Projeto Acadêmico.</p>
+    </footer>
+
+    <script>
+        const formCompra = document.getElementById('form-compra');
+        formCompra.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+            formCompra.classList.add('oculto');
+            document.getElementById('titulo-form').classList.add('oculto');
+            document.getElementById('mensagem-sucesso').classList.remove('oculto');
+        });
+    </script>
+</body>
+</html>
